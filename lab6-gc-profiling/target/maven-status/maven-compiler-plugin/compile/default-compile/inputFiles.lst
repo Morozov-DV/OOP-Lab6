@@ -1,0 +1,10 @@
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/LibraryApplication.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/controller/BookController.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/controller/GcProfilingController.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/controller/HomeController.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/dto/GcLoadRequest.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/dto/GcLoadResult.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/model/Book.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/repository/BookRepository.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/service/BookService.java
+/workspaces/OOP-Lab6/lab6-gc-profiling/src/main/java/com/example/library/service/GcProfilingService.java

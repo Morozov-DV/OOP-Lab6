@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ЛР6 — GC Profiling</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: 30px auto; padding: 0 16px; background: #f4f6f8; }
+        .card { background: white; border-radius: 12px; padding: 22px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+        label { display: block; margin: 10px 0 4px; }
+        input[type=number] { width: 180px; padding: 8px; }
+        button { padding: 10px 16px; margin-top: 14px; cursor: pointer; }
+        pre { overflow: auto; background: #111827; color: #e5e7eb; padding: 16px; border-radius: 8px; }
+        .links a { margin-right: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Лабораторна робота №6 — варіант 4</h1>
+    <p>Дослідження garbage collector під час інтенсивного створення та видалення об’єктів Book.</p>
+
+    <div class="card">
+        <h2>Запуск навантаження</h2>
+
+        <label>Кількість циклів</label>
+        <input id="cycles" type="number" value="5" min="1" max="100">
+
+        <label>Об’єктів у циклі</label>
+        <input id="objects" type="number" value="5000" min="1" max="100000">
+
+        <label>Розмір опису, КБ</label>
+        <input id="payload" type="number" value="4" min="1" max="1024">
+
+        <label>
+            <input id="persist" type="checkbox">
+            Зберігати об’єкти у H2
+        </label>
+
+        <label>
+            <input id="requestGc" type="checkbox" checked>
+            Викликати System.gc() після циклу
+        </label>
+
+        <button onclick="runLoad()">Запустити</button>
+    </div>
+
+    <div class="card links">
+        <h2>Корисні посилання</h2>
+        <a href="/books" target="_blank">GET /books</a>
+        <a href="/actuator/health" target="_blank">Health</a>
+        <a href="/actuator/metrics/jvm.memory.used" target="_blank">JVM memory metric</a>
+        <a href="/h2-console" target="_blank">H2 Console</a>
+    </div>
+
+    <div class="card">
+        <h2>Результат</h2>
+        <pre id="result">Навантаження ще не запускалося.</pre>
+    </div>
+
+<script>
+async function runLoad() {
+    const result = document.getElementById('result');
+    result.textContent = 'Виконується...';
+
+    const body = {
+        cycles: Number(document.getElementById('cycles').value),
+        objectsPerCycle: Number(document.getElementById('objects').value),
+        payloadSizeKb: Number(document.getElementById('payload').value),
+        persistToDatabase: document.getElementById('persist').checked,
+        requestGcAfterCycle: document.getElementById('requestGc').checked
+    };
+
+    try {
+        const response = await fetch('/profiling/gc/run', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(body)
+        });
+
+        const json = await response.json();
+        result.textContent = JSON.stringify(json, null, 2);
+    } catch (error) {
+        result.textContent = 'Помилка: ' + error;
+    }
+}
+</script>
+</body>
+</html>

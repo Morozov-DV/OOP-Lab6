@@ -1,0 +1,42 @@
+[0.673s][info][jfr,startup] Started recording 1. The result will be written to:
+[0.673s][info][jfr,startup] 
+[0.673s][info][jfr,startup] /workspaces/OOP-Lab6/lab6-gc-profiling/recordings/gc-512m.jfr
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-06-19T07:15:27.396Z  INFO 15788 --- [lab6-gc-profiling] [           main] com.example.library.LibraryApplication   : Starting LibraryApplication v1.0.0 using Java 17.0.19 with PID 15788 (/workspaces/OOP-Lab6/lab6-gc-profiling/target/lab6-gc-profiling-1.0.0.jar started by codespace in /workspaces/OOP-Lab6/lab6-gc-profiling)
+2026-06-19T07:15:27.404Z  INFO 15788 --- [lab6-gc-profiling] [           main] com.example.library.LibraryApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-06-19T07:15:29.563Z  INFO 15788 --- [lab6-gc-profiling] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-19T07:15:29.646Z  INFO 15788 --- [lab6-gc-profiling] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 72 ms. Found 1 JPA repository interface.
+2026-06-19T07:15:30.697Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-06-19T07:15:30.714Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-19T07:15:30.714Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-06-19T07:15:30.759Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-19T07:15:30.761Z  INFO 15788 --- [lab6-gc-profiling] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3232 ms
+2026-06-19T07:15:31.062Z  INFO 15788 --- [lab6-gc-profiling] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-19T07:15:31.408Z  INFO 15788 --- [lab6-gc-profiling] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:librarydb user=SA
+2026-06-19T07:15:31.410Z  INFO 15788 --- [lab6-gc-profiling] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-19T07:15:31.430Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:librarydb'
+2026-06-19T07:15:31.889Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-19T07:15:31.968Z  INFO 15788 --- [lab6-gc-profiling] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-06-19T07:15:32.045Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-19T07:15:32.673Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-19T07:15:33.900Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-19T07:15:33.984Z  INFO 15788 --- [lab6-gc-profiling] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-19T07:15:34.703Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-06-19T07:15:35.707Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-06-19T07:15:35.853Z  INFO 15788 --- [lab6-gc-profiling] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-06-19T07:15:35.881Z  INFO 15788 --- [lab6-gc-profiling] [           main] com.example.library.LibraryApplication   : Started LibraryApplication in 9.39 seconds (process running for 11.091)
+2026-06-19T07:15:36.160Z  INFO 15788 --- [lab6-gc-profiling] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-19T07:15:36.161Z  INFO 15788 --- [lab6-gc-profiling] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-19T07:15:36.163Z  INFO 15788 --- [lab6-gc-profiling] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-06-19T07:15:37.760Z  INFO 15788 --- [lab6-gc-profiling] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-19T07:15:37.777Z  INFO 15788 --- [lab6-gc-profiling] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-19T07:15:37.785Z  INFO 15788 --- [lab6-gc-profiling] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

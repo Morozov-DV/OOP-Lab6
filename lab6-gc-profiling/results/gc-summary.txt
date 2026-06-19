@@ -1,0 +1,24 @@
+=== logs/gc-128m.log ===
+Young GC pauses: 226
+Full GC pauses:  8
+Pause count: 132
+Average pause: 6.477 ms
+Maximum pause: 9.868 ms
+Total pause time: 855.015 ms
+
+=== logs/gc-256m.log ===
+Young GC pauses: 150
+Full GC pauses:  2
+Pause count: 90
+Average pause: 7.900 ms
+Maximum pause: 9.519 ms
+Total pause time: 711.012 ms
+
+=== logs/gc-512m.log ===
+Young GC pauses: 76
+Full GC pauses:  0
+Pause count: 50
+Average pause: 9.375 ms
+Maximum pause: 9.524 ms
+Total pause time: 468.744 ms
+
