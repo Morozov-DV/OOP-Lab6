@@ -1,0 +1,33 @@
+### Головна сторінка
+GET http://localhost:8080/
+
+### Отримати список книг
+GET http://localhost:8080/books
+
+### Додати книгу
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{
+  "title": "Java Performance",
+  "author": "Scott Oaks",
+  "description": "Книга про продуктивність Java"
+}
+
+### Запустити GC-навантаження
+POST http://localhost:8080/profiling/gc/run
+Content-Type: application/json
+
+{
+  "cycles": 5,
+  "objectsPerCycle": 5000,
+  "payloadSizeKb": 4,
+  "persistToDatabase": false,
+  "requestGcAfterCycle": true
+}
+
+### JVM memory metric
+GET http://localhost:8080/actuator/metrics/jvm.memory.used
+
+### Health
+GET http://localhost:8080/actuator/health
